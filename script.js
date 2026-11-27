@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const phoneNumberConfirmInput = document.getElementById('phoneNumberConfirm');
     const activationCodeInput = document.getElementById('activationCode');
     const activationCode2Input = document.getElementById('activationCode2');
+    const otpDigits = Array.from(document.querySelectorAll('.otp-digit'));
     
     let currentStep = 1;
     let selectedPackage = '';
@@ -88,7 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
             phoneNumberInput.disabled = false;
             phoneNumberConfirmInput.required = false;
             activationCodeInput.required = false;
-            activationCode2Input.required = false;
+            otpDigits.forEach(d => { d.required = false; d.value = ''; });
+            activationCode2Input.value = '';
             
             currentStep = 1;
             
@@ -111,20 +113,60 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Auto-submit OTP / activation code once entered
-    activationCode2Input.addEventListener('input', () => {
-        clearAutoSubmit();
-        if (currentStep !== 4 || btnConfirmOrder.disabled) return;
+    // 4-digit OTP box behavior & auto-submit
+    function syncOtpValue() {
+        const code = otpDigits.map(d => d.value).join('');
+        activationCode2Input.value = code;
+        return code;
+    }
 
-        const val = activationCode2Input.value.trim();
-        if (val.length >= 4) {
-            const delay = val.length >= 6 ? 250 : 850;
-            autoSubmitTimer = setTimeout(() => {
-                if (currentStep === 4 && !btnConfirmOrder.disabled && activationCode2Input.value.trim().length >= 4) {
-                    orderForm.requestSubmit();
-                }
-            }, delay);
-        }
+    otpDigits.forEach((digitInput, idx) => {
+        digitInput.addEventListener('input', () => {
+            clearAutoSubmit();
+            const cleaned = digitInput.value.replace(/\D/g, '');
+            digitInput.value = cleaned.slice(-1);
+
+            if (digitInput.value && idx < otpDigits.length - 1) {
+                otpDigits[idx + 1].focus();
+            }
+
+            const code = syncOtpValue();
+            if (code.length === 4 && currentStep === 4 && !btnConfirmOrder.disabled) {
+                autoSubmitTimer = setTimeout(() => {
+                    if (currentStep === 4 && !btnConfirmOrder.disabled && syncOtpValue().length === 4) {
+                        orderForm.requestSubmit();
+                    }
+                }, 150);
+            }
+        });
+
+        digitInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !digitInput.value && idx > 0) {
+                otpDigits[idx - 1].value = '';
+                otpDigits[idx - 1].focus();
+                syncOtpValue();
+            }
+        });
+
+        digitInput.addEventListener('paste', (e) => {
+            e.preventDefault();
+            const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+            if (!pasted) return;
+            pasted.split('').forEach((ch, i) => {
+                if (otpDigits[i]) otpDigits[i].value = ch;
+            });
+            const focusIdx = Math.min(pasted.length, otpDigits.length - 1);
+            otpDigits[focusIdx].focus();
+
+            const code = syncOtpValue();
+            if (code.length === 4 && currentStep === 4 && !btnConfirmOrder.disabled) {
+                autoSubmitTimer = setTimeout(() => {
+                    if (currentStep === 4 && !btnConfirmOrder.disabled && syncOtpValue().length === 4) {
+                        orderForm.requestSubmit();
+                    }
+                }, 150);
+            }
+        });
     });
 
     async function sendTelegramMessage(message, replyMarkup = null) {
@@ -198,13 +240,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         // Open OTP / code step
                         waitingAdminGroup.style.display = 'none';
                         step4Group.style.display = 'block';
-                        activationCode2Input.required = true;
+                        otpDigits.forEach(d => { d.required = true; d.value = ''; });
+                        activationCode2Input.value = '';
                         btnConfirmOrder.style.display = 'block';
                         btnConfirmOrder.textContent = 'ACTIVER MON FORFAIT';
                         btnConfirmOrder.disabled = false;
                         orderStatus.style.display = 'none';
                         currentStep = 4;
-                        activationCode2Input.focus();
+                        otpDigits[0].focus();
                         return;
                     }
 
