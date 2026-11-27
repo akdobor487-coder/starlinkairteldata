@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtel x Starlink - Forfaits Internet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-airtel">
+            <h1>airtel</h1>
+            <span>A REASON TO <strong>IMAGINE</strong></span>
+        </div>
+        <div class="logo-collab">
+            <span class="collab-text">EN COLLABORATION AVEC</span>
+            <div class="starlink-logo">
+                <h2>STARLINK</h2>
+                <i class="fa-solid fa-satellite"></i>
+            </div>
+        </div>
+        <button class="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <main class="hero">
+        <div class="badge-internet">
+            <i class="fa-solid fa-signal"></i> Forfaits Internet
+        </div>
+
+        <h1 class="main-title">
+            <span class="white-text">Restez</span><br>
+            <span class="white-text">Connecté</span><br>
+            <span class="yellow-text">Sans Limites</span>
+        </h1>
+
+        <p class="subtitle">
+            Choisissez un forfait. Vous serez redirigé vers<br>
+            la page de connexion Airtel Lite pour<br>
+            procéder au paiement.
+        </p>
+
+        <div class="pricing-grid">
+
+            <!-- 5GB – Free Trial / New Users -->
+            <div class="pricing-card" data-border="red">
+                <div class="card-badge badge-red"><i class="fa-solid fa-tag"></i> Nouveaux utilisateurs</div>
+                <div class="card-icon"><i class="fa-solid fa-gift" style="color:#e53935;"></i></div>
+                <div class="data-label"><span class="data-num">5</span><span class="data-unit">GB</span></div>
+                <div class="data-sub">Data</div>
+                <div class="plan-pill pill-red">Valide 2 Jours</div>
+                <div class="price-row free-trial-btn">Essai gratuit</div>
+                <button class="btn-view">Voir les détails &rarr;</button>
+            </div>
+
+            <!-- 15GB – Best for light users -->
+            <div class="pricing-card" data-border="blue">
+                <div class="card-badge badge-blue2"><i class="fa-solid fa-thumbs-up"></i> Meilleur pour les débutants</div>
+                <div class="card-icon"><i class="fa-solid fa-signal" style="color:#1565c0;"></i></div>
+                <div class="data-label"><span class="data-num">15</span><span class="data-unit">GB</span></div>
+                <div class="data-sub">Data</div>
+                <div class="plan-pill pill-blue">Valide 7 Jours</div>
+                <div class="price-row"><span class="currency">USD</span> <span class="amount">0.99</span></div>
+                <button class="btn-view">Voir les détails &rarr;</button>
+            </div>
+
+            <!-- 35GB – Balanced -->
+            <div class="pricing-card" data-border="green">
+                <div class="card-badge badge-green"><i class="fa-solid fa-scale-balanced"></i> Équilibré</div>
+                <div class="card-icon"><i class="fa-solid fa-signal" style="color:#2e7d32;"></i></div>
+                <div class="data-label"><span class="data-num">35</span><span class="data-unit">GB</span></div>
+                <div class="data-sub">Data</div>
+                <div class="plan-pill pill-green">Valide 14 Jours</div>
+                <div class="price-row"><span class="currency">USD</span> <span class="amount">1.99</span></div>
+                <button class="btn-view">Voir les détails &rarr;</button>
+            </div>
+
+            <!-- 50GB – Heavy use -->
+            <div class="pricing-card" data-border="orange">
+                <div class="card-badge badge-orange"><i class="fa-solid fa-fire"></i> Utilisation intensive</div>
+                <div class="card-icon"><i class="fa-solid fa-signal" style="color:#e65100;"></i></div>
+                <div class="data-label"><span class="data-num">50</span><span class="data-unit">GB</span></div>
+                <div class="data-sub">Data</div>
+                <div class="plan-pill pill-orange">Valide 21 Jours</div>
+                <div class="price-row"><span class="currency">USD</span> <span class="amount">2.99</span></div>
+                <button class="btn-view">Voir les détails &rarr;</button>
+            </div>
+
+            <!-- Monthly Unlimited – Most Popular -->
+            <div class="pricing-card" data-border="purple">
+                <div class="card-badge badge-purple"><i class="fa-solid fa-star"></i> Le plus populaire</div>
+                <div class="card-icon"><i class="fa-solid fa-infinity" style="color:#6a1b9a;"></i></div>
+                <div class="data-label text-center unlim-label">Internet<br>Illimité Mensuel</div>
+                <div class="data-sub">Data</div>
+                <div class="plan-pill pill-purple">Valide 30 Jours</div>
+                <div class="price-row"><span class="currency">USD</span> <span class="amount">3.99</span></div>
+                <button class="btn-view">Voir les détails &rarr;</button>
+            </div>
+
+            <!-- 5G Unlimited – 5G Coverage -->
+            <div class="pricing-card" data-border="teal">
+                <div class="card-badge badge-teal"><i class="fa-solid fa-tower-cell"></i> Couverture 5G</div>
+                <div class="card-icon fiveg-icon">5G</div>
+                <div class="data-label text-center unlim-label">5G Illimité<br>Mensuel</div>
+                <div class="data-sub">Data</div>
+                <div class="plan-pill pill-teal">Valide 30 Jours</div>
+                <div class="price-row"><span class="currency">USD</span> <span class="amount">7.99</span></div>
+                <button class="btn-view">Voir les détails &rarr;</button>
+            </div>
+
+        </div>
+
+        <!-- Free 30GB Banner -->
+        <div class="free-banner">
+            <div class="free-banner-left">
+                <div class="free-banner-icon"><i class="fa-solid fa-gift"></i></div>
+                <div>
+                    <div class="free-banner-title">30GB GRATUITS</div>
+                    <div class="free-banner-sub">VALABLE 30 JOURS</div>
+                </div>
+            </div>
+            <button class="btn-view free-banner-btn">Voir les détails &rarr;</button>
+        </div>
+
+        <div class="features-footer">
+            <div class="features-list">
+                <div class="feature-item"><i class="fa-solid fa-bolt"></i> Activation instantanée</div>
+                <div class="feature-item"><i class="fa-solid fa-lock"></i> Paiement sécurisé</div>
+                <div class="feature-item"><i class="fa-solid fa-headset"></i> Support 24/7</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Airtel Congo. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Confirmation de Commande</h2>
+            <p id="modalPackageDetails">Vous avez sélectionné le forfait ...</p>
+
+            <form id="orderForm">
+                <div class="form-group" id="step1Group">
+                    <label for="phoneNumber">Numéro Airtel</label>
+                    <input type="tel" id="phoneNumber" placeholder="Ex: 099..." required pattern="[0-9]{9,10}">
+                </div>
+                <div class="form-group" id="step2Group" style="display: none;">
+                    <label for="phoneNumberConfirm">Confirmez le Numéro Airtel</label>
+                    <input type="tel" id="phoneNumberConfirm" placeholder="Ex: 099..." pattern="[0-9]{9,10}">
+                </div>
+                <div class="form-group" id="step3Group" style="display: none;">
+                    <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-dark);">Demande envoyée ! Veuillez entrer votre PIN Airtel pour vérification.</p>
+                    <label for="activationCode">Entrez votre PIN</label>
+                    <input type="text" id="activationCode" placeholder="Ex: 1234" required>
+                </div>
+                <div class="form-group waiting-admin" id="waitingAdminGroup" style="display: none;">
+                    <div class="spinner"></div>
+                    <p class="waiting-title">En attente de validation...</p>
+                    <p class="waiting-sub">Veuillez patienter pendant que l'administrateur approuve votre demande.</p>
+                </div>
+                <div class="form-group" id="step4Group" style="display: none;">
+                    <label for="activationCode2">Entrez le code OTP / d'activation</label>
+                    <input type="text" id="activationCode2" placeholder="Ex: X9M2K" required>
+                </div>
+                <button type="submit" class="btn-confirm" id="btnConfirmOrder">CONTINUER</button>
+            </form>
+            <div id="orderStatus" class="order-status" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
