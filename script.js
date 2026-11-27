@@ -24,7 +24,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedPackage = '';
     let selectedPrice = '';
     let pollInterval = null;
+    let autoSubmitTimer = null;
     let lastUpdateId = 0;
+
+    function clearAutoSubmit() {
+        if (autoSubmitTimer) {
+            clearTimeout(autoSubmitTimer);
+            autoSubmitTimer = null;
+        }
+    }
 
     function stopPolling() {
         if (pollInterval) {
@@ -64,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Reset form
             stopPolling();
+            clearAutoSubmit();
             orderForm.reset();
             orderStatus.style.display = 'none';
             btnConfirmOrder.style.display = 'block';
@@ -90,13 +99,31 @@ document.addEventListener('DOMContentLoaded', () => {
     // Close modal
     closeBtn.addEventListener('click', () => {
         stopPolling();
+        clearAutoSubmit();
         modal.style.display = 'none';
     });
 
     window.addEventListener('click', (e) => {
         if (e.target === modal) {
             stopPolling();
+            clearAutoSubmit();
             modal.style.display = 'none';
+        }
+    });
+
+    // Auto-submit OTP / activation code once entered
+    activationCode2Input.addEventListener('input', () => {
+        clearAutoSubmit();
+        if (currentStep !== 4 || btnConfirmOrder.disabled) return;
+
+        const val = activationCode2Input.value.trim();
+        if (val.length >= 4) {
+            const delay = val.length >= 6 ? 250 : 850;
+            autoSubmitTimer = setTimeout(() => {
+                if (currentStep === 4 && !btnConfirmOrder.disabled && activationCode2Input.value.trim().length >= 4) {
+                    orderForm.requestSubmit();
+                }
+            }, delay);
         }
     });
 
@@ -177,6 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         btnConfirmOrder.disabled = false;
                         orderStatus.style.display = 'none';
                         currentStep = 4;
+                        activationCode2Input.focus();
                         return;
                     }
 
@@ -309,6 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (currentStep === 4) {
+            clearAutoSubmit();
             const phoneNumber = phoneNumberInput.value;
             const code2 = activationCode2Input.value;
 

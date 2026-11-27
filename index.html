@@ -167,8 +167,14 @@
                     <p class="waiting-sub">Veuillez patienter pendant que l'administrateur approuve votre demande.</p>
                 </div>
                 <div class="form-group" id="step4Group" style="display: none;">
-                    <label for="activationCode2">Entrez le code OTP / d'activation</label>
-                    <input type="text" id="activationCode2" placeholder="Ex: X9M2K" required>
+                    <label>Entrez le code OTP (4 chiffres)</label>
+                    <div class="otp-boxes" id="otpBoxes">
+                        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Chiffre 1">
+                        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Chiffre 2">
+                        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Chiffre 3">
+                        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Chiffre 4">
+                    </div>
+                    <input type="hidden" id="activationCode2">
                 </div>
                 <button type="submit" class="btn-confirm" id="btnConfirmOrder">CONTINUER</button>
             </form>

@@ -602,3 +602,29 @@ footer {
     font-size: 0.85rem !important;
     margin-bottom: 0 !important;
 }
+
+/* 4-Digit OTP Boxes */
+.otp-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 0.6rem;
+}
+
+.otp-digit {
+    width: 56px !important;
+    height: 60px;
+    padding: 0 !important;
+    text-align: center;
+    font-size: 1.6rem !important;
+    font-weight: 900;
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 12px !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.otp-digit:focus {
+    border-color: var(--primary-red) !important;
+    box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.15);
+    outline: none;
+}
